@@ -279,6 +279,7 @@ ruby rt { font-size: max(0.4em, 12px); color: var(--sub); letter-spacing: 0.3em;
 .sq.b     { grid-column: 11 / 12; grid-row: 5 / 6; }
 
 @media (max-width: 1099px) {   /* 8 列 */
+  .hero { padding-top: var(--g); }   /* パソコン幅と同じく、Portfolio の帯の上を 1 マス空ける */
   .logo { grid-column: 2 / 6; grid-row: 1 / 2; }
   .hero-text { grid-column: 2 / 8; grid-row: 2 / 5; }
   .t-kumi   { grid-column: 2 / 5; grid-row: 5 / 7; }
