@@ -88,6 +88,21 @@
   }
 
   // ── YouTube：押したときに初めて読み込む ──
+  // サイトに置いた mp4 も、YouTube と同じ見た目にする。押すまで読み込まない
+  document.querySelectorAll(".yt[data-src]").forEach((box) => {
+    box.style.backgroundImage = `url(${box.dataset.poster})`;
+    box.querySelector(".play").addEventListener("click", () => {
+      const v = document.createElement("video");
+      v.src = box.dataset.src;
+      v.poster = box.dataset.poster;
+      v.controls = true;
+      v.playsInline = true;
+      v.setAttribute("aria-label", box.dataset.title || "紹介映像");
+      box.replaceChildren(v);
+      v.focus();
+      v.play().catch(() => {});
+    });
+  });
   document.querySelectorAll(".yt[data-id]").forEach((box) => {
     const id = box.dataset.id;
     box.style.backgroundImage = `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
